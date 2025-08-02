@@ -1,0 +1,17 @@
+{% if request.GET.added %}
+<div id="coffeeAlert" class="coffee-alert">
+  <span class="coffee-icon">☕</span>
+  <span class="coffee-msg">Added to cart successfully!</span>
+  <span class="close-btn" onclick="closeCoffeeAlert()">&times;</span>
+</div>
+
+<script>
+  // Show alert automatically if it exists
+  setTimeout(() => {
+    document.getElementById("coffeeAlert").style.display = "block";
+    setTimeout(() => {
+      document.getElementById("coffeeAlert").style.display = "none";
+    }, 4000);
+  }, 100);
+</script>
+{% endif %}

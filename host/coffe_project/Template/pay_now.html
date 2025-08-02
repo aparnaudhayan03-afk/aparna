@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pay Now</title>
+
+    <!-- Razorpay JS -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap" rel="stylesheet">
+
+    <!-- Responsive Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #FFF8F0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background-color: #F3ECE3;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #6F4E37;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: #3E2723;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .razorpay-payment-button {
+            background-color: #6F4E37 !important;
+            color: white !important;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .razorpay-payment-button:hover {
+            background-color: #5C3B2E !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Payment Method</h2>
+        <h3>Amount: ₹{{ total }}</h3>
+
+        <form action="../payment_success" method="POST">
+            {% csrf_token %}
+            <script
+                src="https://checkout.razorpay.com/v1/checkout.js"
+                data-key="rzp_test_SROSnyInFv81S4"
+                data-amount="{{ price }}"
+                data-currency="INR"
+                data-order_id="{{ payment.id }}"
+                data-buttontext="Pay with Razorpay"
+                data-name="Coffee Shop"
+                data-description="Test Payment for Coffee"
+                data-image="https://example.com/your_logo.jpg"
+                data-prefill.name="Customer Name"
+                data-prefill.email="email@example.com"
+                data-theme.color="#6F4E37"
+            ></script>
+            <input type="hidden" name="hidden" value="Hidden Element">
+        </form>
+    </div>
+</body>
+</html>

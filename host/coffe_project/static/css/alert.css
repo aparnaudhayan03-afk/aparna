@@ -1,0 +1,61 @@
+.coffee-alert {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+    background: #f6f1e7; /* Latte background */
+    border: 2px solid #a97449; /* Coffee bean brown border */
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(79, 53, 36, 0.3);
+    z-index: 9999;
+    padding: 20px;
+    animation: fadeIn 0.4s ease-in-out;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.alert-content p {
+    font-size: 17px;
+    color: #5c3d2e; /* Espresso brown text */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.alert-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.ok-btn,
+.cancel-btn {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.ok-btn {
+    background-color: #a97449; /* Coffee brown */
+    color: #fffaf0;
+}
+
+.cancel-btn {
+    background-color: #d6bfa9; /* Light mocha */
+    color: #4e342e;
+}
+
+.ok-btn:hover {
+    background-color: #8b5c35;
+}
+
+.cancel-btn:hover {
+    background-color: #c9ac94;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}

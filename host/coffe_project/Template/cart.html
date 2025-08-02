@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="utf-8">
+    <title>KOPPEE - Coffee Shop HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free Website Template" name="keywords">
+    <meta content="Free Website Template" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{%static 'css/style.min.css'%}" rel="stylesheet">
+</head>
+<style>
+/* Base Styles */
+body_pro {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  background: #f4f1ec;
+  color: #333;
+}
+
+header {
+  background-color: #362d25;
+  color: white;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.filter-btn {
+  background: #eee;
+  border: none;
+  margin: 0.3rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #c9a97d;
+  color: white;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+/* Product Card */
+.product-card {
+  background-color: white;
+  border-radius: 12px;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+}
+
+.product-card h3 {
+  margin: 0.5rem 0 0.2rem;
+}
+
+.product-card p {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.product-card span {
+  display: block;
+  margin: 0.5rem 0;
+  font-weight: bold;
+  color: #4a382f;
+}
+
+/* Button */
+.product-card button {
+  background-color: #6b4423;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.product-card button:hover {
+  background-color: #56361c;
+}
+
+/* Center wrapper */
+.cart-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card design */
+.empty-cart-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  transition: transform 0.3s ease;
+}
+
+.empty-cart-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Icon */
+.empty-cart-icon {
+  width: 120px;
+  margin-bottom: 20px;
+}
+
+/* Text styles */
+.empty-cart-card h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.empty-cart-card p {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+/* Button style */
+.shop-button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.shop-button:hover {
+  background-color: #45a045;
+}
+</style>
+
+
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0 nav-bar">
+        <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
+            <a href="index.html" class="navbar-brand px-lg-4 m-0">
+                <h1 class="m-0 display-4 text-uppercase text-white">KOPPEE</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto p-4">
+                    <a href="userhome" class="nav-item nav-link">Home</a>
+                    <a href="userproduct" class="nav-item nav-link">Products</a>
+                    <a href="cart" class="nav-item nav-link">Cart</a>
+                    <a href="wishlist" class="nav-item nav-link active">Wishlist</a>
+                    <a href="order_details" class="nav-item nav-link active">TrackOrder</a>
+                    <a href="logout" class="nav-item nav-link">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 position-relative overlay-bottom">
+        <div class="d-flex flex-column align-items-center justify-content-center pt-0 pt-lg-5" style="min-height: 400px">
+            <h1 class="display-4 mb-3 mt-0 mt-lg-5 text-white text-uppercase">CART</h1>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Menu Start -->
+<main class="product-grid">
+            {% for item in products %}
+            <div class="product-card" id="row-{{item.id}}">
+                  <img src="{{item.pro_details.image.url}}">
+                  <h3>{{item.pro_details.pro_name}}</h3>
+                  <span>Price:{{item.pro_details.price}}</span>
+                   <p>Quantity:{{item.Quantity}}</p>
+                    <p>Total:{{item.total_price}}</p>
+                    <a href="incre/{{item.pk}}" class="btn btn-dark">+</a>
+                    <a href="Quantity/{{item.pk}}" class="btn btn-success">{{item.Quantity}}</a>
+                    <a href="decr/{{item.pk}}" class="btn btn-dark">-</a><br><br>
+                    <button class="btn btn-sm btn-danger" onclick="confirmRemove({{item.id}})">Remove</button>
+            </div>
+            {% empty %}
+            <div class="cart-wrapper">
+            <div class="empty-cart-card">
+              <img src="https://cdn-icons-png.flaticon.com/512/1170/1170576.png" alt="Empty Cart Icon" class="empty-cart-icon" />
+              <h2>Your Cart is Empty</h2>
+              <p>You haven’t added any items yet. Browse our categories and find something you like!</p>
+              <a href="/userproduct" class="shop-button">Continue Shopping</a>
+            </div>
+          </div>
+            {% endfor %}
+
+            <div class="text-right">
+        <h4 class="mt-3">Grand Total: <span id="grand-total">₹{{ total }}</span></h4>
+        <form action="checkout" method="post" class="d-inline-block mt-3">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success btn-lg">Checkout</button>
+        </form>
+    </div>
+
+</main>
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer text-white mt-5 pt-5 px-0 position-relative overlay-top">
+        <div class="row mx-0 pt-5 px-sm-3 px-lg-5 mt-4">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Get In Touch</h4>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>123 Street, New York, USA</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>+012 345 67890</p>
+                <p class="m-0"><i class="fa fa-envelope mr-2"></i>info@example.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Follow Us</h4>
+                <p>Amet elitr vero magna sed ipsum sit kasd sea elitr lorem rebum</p>
+                <div class="d-flex justify-content-start">
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Open Hours</h4>
+                <div>
+                    <h6 class="text-white text-uppercase">Monday - Friday</h6>
+                    <p>8.00 AM - 8.00 PM</p>
+                    <h6 class="text-white text-uppercase">Saturday - Sunday</h6>
+                    <p>2.00 PM - 8.00 PM</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Newsletter</h4>
+                <p>Amet elitr vero magna sed ipsum sit kasd sea elitr lorem rebum</p>
+                <div class="w-100">
+                    <div class="input-group">
+                        <input type="text" class="form-control border-light" style="padding: 25px;" placeholder="Your Email">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary font-weight-bold px-3">Sign Up</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid text-center text-white border-top mt-4 py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
+            <p class="mb-2 text-white">Copyright &copy; <a class="font-weight-bold" href="#">Domain</a>. All Rights Reserved.</a></p>
+            <p class="m-0 text-white">Designed by <a class="font-weight-bold" href="https://htmlcodex.com">HTML Codex</a></p>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="{%static 'https://code.jquery.com/jquery-3.4.1.min.js'%}"></script>
+    <script src="{%static 'https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js'%}"></script>
+    <script src="{%static 'lib/easing/easing.min.js'%}"></script>
+    <script src="{%static 'lib/waypoints/waypoints.min.js'%}"></script>
+    <script src="{%static 'lib/owlcarousel/owl.carousel.min.js'%}"></script>
+    <script src="{%static 'lib/tempusdominus/js/moment.min.js'%}"></script>
+    <script src="{%static 'lib/tempusdominus/js/moment-timezone.min.js'%}"></script>
+    <script src="{%static 'lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js'%}"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="{%static 'mail/jqBootstrapValidation.min.js'%}"></script>
+    <script src="{%static 'mail/contact.js'%}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{%static 'js/main.js'%}"></script>
+    <script>
+
+
+
+        function confirmRemove(cartId) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to remove this item from your cart?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#aaa',
+                confirmButtonText: 'Yes, remove it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Send AJAX request to remove
+                    $.ajax({
+                        url: "{% url 'remove_from_cart' %}",  // Add this path in urls.py
+                        type: "POST",
+                        data: {
+                            'cart_id': cartId,
+                            'csrfmiddlewaretoken': '{{ csrf_token }}'
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                document.getElementById("row-" + cartId).remove();
+                                document.getElementById("grand-total").innerText = "₹" + response.grand_total;
+
+                                Swal.fire({
+                                    toast: true,
+                                    icon: 'success',
+                                    title: 'Item removed',
+                                    position: 'top-end',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
+
+                                // Reload if cart is empty
+                                if (document.querySelectorAll("tr[id^='row-']").length === 0) {
+                                    setTimeout(() => location.reload(), 1600);
+                                }
+                            }
+                        },
+                        error: function() {
+                            Swal.fire('Error', 'Failed to remove item.', 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+
+
+</script>
+
+
+<!-- jQuery (for AJAX) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+</body>
+
+</html>

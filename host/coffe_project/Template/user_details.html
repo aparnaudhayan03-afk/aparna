@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --coffee-bg: #f4ede5;
+            --coffee-card: #fff;
+            --coffee-accent: #8b5e3c;
+            --coffee-dark: #5a3e2b;
+            --text-main: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background-color: var(--coffee-bg);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--coffee-dark);
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            letter-spacing: 1px;
+        }
+
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .user-card {
+            background-color: var(--coffee-card);
+            border-radius: 16px;
+            padding: 25px 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .user-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(to right, #a97453, #d6a77a);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .user-name {
+            font-size: 20px;
+            color: var(--coffee-dark);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .user-field {
+            margin: 6px 0;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .label {
+            color: var(--coffee-accent);
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .user-card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Registered Users</h1>
+
+<div class="user-grid">
+    {% for i in data %}
+    <div class="user-card">
+        <div class="user-name"><strong>{{ i.name }}</strong></div>
+        <div class="user-field"><span class="label">Phone:</span>{{ i.phone }}</div>
+        <div class="user-field"><span class="label">Email:</span>{{ i.email }}</div>
+        <div class="user-field"><span class="label">Username:</span>{{ i.username }}</div>
+        <div class="user-field"><span class="label">Password:</span>{{ i.password }}</div>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
